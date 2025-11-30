@@ -1,0 +1,24 @@
+services:
+  theia:
+    # Usa la imagen específica que has descargado
+    image: ghcr.io/eclipse-theia/theia-ide/theia-ide:1.66.200
+    
+    # Mapea el puerto 3000 del contenedor a tu puerto 3000 local.
+    # Así podrás acceder a Theia en http://localhost:3000.
+    ports:
+      - "3000:3000"
+
+    # Define el directorio de trabajo dentro del contenedor (el IDE se abrirá aquí)
+    working_dir: /home/project
+
+    # Monta el volumen para acceder a tus archivos locales.
+    # El punto "." hace referencia al directorio local donde se encuentra este archivo docker-compose.yml.
+    volumes:
+      - .:/home/project
+      # Nota: el directorio /home/project es el workspace por defecto de Theia en Docker.
+
+    # Opcional: Asigna un nombre al contenedor para facilitar su gestión
+    container_name: eclipse-theia-ide
+    
+    # Opcional: Reinicia el contenedor automáticamente si se detiene, a menos que se detenga manualmente.
+    restart: unless-stopped
